@@ -22,7 +22,7 @@
     name: nvidia-display-driver
     state: latest
     params:
-      '/NoAudio /NoUSBC'
+      '/NoAudio /NoUSBC /NVApp'
   register: nvidia_display_driver
   until: nvidia_display_driver.rc == 0
   delay: '{{ global_delay }}'
@@ -41,7 +41,7 @@
 
 - name: install ubuntu if missing
   win_command: wsl --install -d {{ wsl_ubuntu_distro }}
-  when: "'{{ wsl_ubuntu_distro }}' not in (wsl_distros.stdout | regex_replace('\\x00', ''))"
+  when: wsl_ubuntu_distro not in (wsl_distros.stdout | regex_replace('\\x00', ''))
   notify: reboot windows
 
 - name: reboot

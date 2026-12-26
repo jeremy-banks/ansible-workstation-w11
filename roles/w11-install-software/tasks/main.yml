@@ -8,20 +8,6 @@
   delay: '{{ global_delay }}'
   notify: reboot windows
 
-- name: configure firefox
-  block:
-
-  - name: ensure distribution folder exists
-    win_file:
-      path: C:\Program Files\Mozilla Firefox\distribution
-      state: directory
-
-  - name: deploy policies.json
-    win_copy:
-      src: policies.json
-      dest: "C:\\Program Files\\Mozilla Firefox\\distribution\\policies.json"
-      force: yes
-
 - name: install vscode extensions
   win_command: >
     "C:\Program Files\Microsoft VS Code\bin\code.cmd" --install-extension {{ item }} --force
