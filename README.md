@@ -27,7 +27,7 @@ This repo exists to assist me in automating the installation, configuration, and
 
 1. Download [Brave browser installer](https://brave.com/download/) and copy to USB2.
 
-1. Download and copy [configure_lan.ps1](./configure_lan.ps1) from this repo to USB2.
+1. Download [configure_lan.ps1](./configure_lan.ps1) from this repo and copy to USB2.
 
 1. Download [MSI MAG 271QPX QD-OLED](https://www.msi.com/Monitor/MAG-271QPX-QD-OLED/support) driver and firmware update tool and copy to USB2
    1. Use the Firmware Update Tool immediately to install any available firmware updates.
