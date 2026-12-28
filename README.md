@@ -31,7 +31,7 @@ This repo exists to assist me in automating the installation, configuration, and
 
 1. Download [MSI MAG 271QPX QD-OLED](https://www.msi.com/Monitor/MAG-271QPX-QD-OLED/support#firmware) Firmware Update Tool and firmware if an update is needed, use immediately to flash monitor firmware.
 
-1. Download [ASUS X670E-F BIOS](https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x670e-f-gaming-wifi-model/helpdesk_bios/), extract archive to USB2, boot to BIOS and use immediately to flash BIOS.
+1. Download [ASUS X670E-F BIOS](https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x670e-f-gaming-wifi-model/helpdesk_bios/) if an update is needed, extract archive to USB2, boot to BIOS and use immediately to flash BIOS.
 
 1. Install Windows 11 Home.
     1. Boot from USB1, install Windows 11 and activate it with key.
@@ -39,7 +39,7 @@ This repo exists to assist me in automating the installation, configuration, and
     1. Create use and password with security questions.
     1. Deny all privacy settings.
 
-1. Install Geforce Driver and Brave browser from USB2.
+1. Install GeForce Driver from USB2.
 
 1. Install ASUS X670E-F LAN driver from USB2.
 
@@ -52,8 +52,10 @@ This repo exists to assist me in automating the installation, configuration, and
     1. Now execute the playbook, replacing WINUSER with the Windows account created earlier: `ansible-playbook w11.yml -vv -e "ansible_user=WINUSER"`.
     1. Ansible outputs include a new SSH pub key, upload this to GitHub for repo cloning in later steps.
 
+1. Install Brave browser from USB2.
+
 1. Configure Nvidia GeForce NVApp.
-    - Enable HDR
+    - Enable HDR in Windows display settings
     - Set Display Refresh Rate and Max FPS to 360
     - Force V-sync
     - Enable GSync
