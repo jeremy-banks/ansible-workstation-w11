@@ -3,7 +3,7 @@ This repo exists to assist me in automating the installation, configuration, and
 
 #### Features
 
-- This repo is organized per [documented best practices](https://ansible-doc.readthedocs.io/en/latest/rst/playbooks_best_practices.html) for Ansible
+- This repo is organized per [documented best practices](https://ansible-doc.readthedocs.io/en/latest/rst/playbooks_best_practices.html) for Ansible, including use of handler, jinja template, and directory/file structure
 
 - Fully updates Windows including supporting multiple reboots
 
@@ -43,6 +43,8 @@ This repo exists to assist me in automating the installation, configuration, and
 
 1. Install Geforce Driver and Brave browser from USB2.
 
+1. Install MSI MAG 271QPX QD-OLED driver from USB2.
+
 1. Install ASUS X670E-F LAN driver from USB2.
 
 1. Execute configure_lan.ps1 from USB2.
@@ -53,8 +55,6 @@ This repo exists to assist me in automating the installation, configuration, and
     1. Get the Windows workstation's private ip and update hosts file with it.
     1. Now execute the playbook, replacing WINUSER with the Windows account created earlier: `ansible-playbook w11.yml -vv -e "ansible_user=WINUSER"`.
     1. Ansible outputs include a new SSH pub key, upload this to GitHub for repo cloning in later steps.
-
-1. Install MSI MAG 271QPX QD-OLED driver from USB2.
 
 1. Configure Nvidia GeForce NVApp.
     - Enable HDR
