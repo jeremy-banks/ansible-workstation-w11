@@ -48,11 +48,11 @@ This repo exists to assist me in automating the installation, configuration, and
     ```
 
 1. Execute the Ansible Playbook.
-    1. Run this from terminal on Mac to get the connection to Windows working: `echo 'export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES' >> ~/.zshrc`, otherwise the system throws error `[ERROR]: A worker was found in a dead state`
-    1. Get the Windows workstation's private ip and update hosts file with it
+    1. This playbook has been tested enough that it should only need to be run once and should not throw any errors, however it is possible for Windows Update to start after LAN is working if the Ansible playbook is not executed immediately which may cause unavoidable issues.
+    1. Run this from terminal on Mac to get the connection to Windows working: `echo 'export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES' >> ~/.zshrc`, otherwise the system throws error `[ERROR]: A worker was found in a dead state`.
+    1. Get the Windows workstation's private ip and update hosts file with it.
     1. Now execute the playbook, replacing WINUSER with the Windows account created earlier: `ansible-playbook w11.yml -vv -e "ansible_user=WINUSER"`.
-    1. Ansible outputs include a new SSH pub key for uploading to GitHub.
-    1. This playbook has been tested enough that it should only need to be run once and should not throw any errors. It is possible that Windows Update will run after LAN is working if the Ansible playbook is not executed immediately after which may cause issues.
+    1. Ansible outputs include a new SSH pub key, upload this to GitHub for repo cloning in later steps.
 
 1. Configure Nvidia GeForce NVApp.
     - Enable HDR
