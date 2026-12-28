@@ -5,15 +5,15 @@ This repo exists to assist me in automating the installation, configuration, and
 
 - This repo is organized per [documented best practices](https://ansible-doc.readthedocs.io/en/latest/rst/playbooks_best_practices.html) for Ansible
 
-- Fully update Windows including supporting multiple reboots
+- Fully updates Windows including supporting multiple reboots
 
 - Disables useless Windows bloatware features like Spotlight, Copilot, Edge browser, OneDrive, Widgets, Consumer Features, and much more
 
-- Sets up Software Development Lifecycle environment, including installing productivity software, and a new SSH keypair for interacting with GitHub
+- Sets up Software Development Lifecycle environment, including installing productivity software, and creating a new SSH keypair for interacting with GitHub
 
 - Automatic blocking of social media and tracking sites via Windows hosts file
 
-- Enables dark theme and other UI settings including preferred wallpaper
+- Enables dark theme and wallpaper and other preferred UI settings
 
 #### Usage
 
