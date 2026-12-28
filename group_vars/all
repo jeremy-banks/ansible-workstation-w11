@@ -40,7 +40,6 @@ bloatware_to_remove_dism:
 software_to_install:
   - audacity
   - blender
-  - brave
   - dotnetfx
   - epicgameslauncher
   - gimp

@@ -1,75 +1,78 @@
-# Ansible Windows 11 Home Game Development Workstation
-This repo exists to assist me in automating the installation, configuration, and security hardening of a Windows 11 Home install for gaming and game development using the IaC tool Ansible.
+### Ansible Windows 11 Home Game Development Workstation
+This repo exists to assist me in automating the installation, configuration, and security hardening of a Windows 11 Home install for gaming and game development. It is part of a series of repos of mine featuring Infrastrucutre-as-Code tools, here using Ansible.
 
-## Prerequisites
+#### Features
 
-### Update BIOS
-BIOS should ***always*** be updated when doing a new OS install. Download latest from website, copy to USB, reboot into BIOS, flash.
-- https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x670e-f-gaming-wifi-model/helpdesk_bios/
+- This repo is organized per [documented best practices](https://ansible-doc.readthedocs.io/en/latest/rst/playbooks_best_practices.html) for Ansible
 
-### Create USB Installer
-- Download Rufus https://rufus.ie/en/
-- Download latest Windows 11 ISO https://www.microsoft.com/en-us/software-download/windows11
-- Create USB Installer with default settings
+- Fully update Windows including supporting multiple reboots
 
-### Download LAN Drivers 
-- Download LAN Drivers https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x670e-f-gaming-wifi-model/helpdesk_download/
-- Copy LAN Drivers to separate USB stick
+- Disables useless Windows bloatware features like Spotlight, Copilot, Edge browser, OneDrive, Widgets, Consumer Features, and much more
 
-## Install Windows 11 Home
+- Sets up Software Development Lifecycle environment, including installing productivity software, and a new SSH keypair for interacting with GitHub
 
-### Install and Configure
-- Install Windows 11 Home and activate it with key
-- Click "I don't have internet" (internet access is configured at a later step)
-- Create user and password with security questions
-- Deny all privacy settings
+- Automatic blocking of social media and tracking sites via Windows hosts file
 
-### Configure LAN
-- Install LAN Drivers previously downloaded
+- Enables dark theme and other UI settings including preferred wallpaper
 
-- Execute the following in Administrator Powershell
-```
-Set-NetConnectionProfile -NetworkCategory Private
-Enable-PSRemoting -Force
-Set-Item WSMan:\localhost\Service\Auth\Basic $true
-Set-Item WSMan:\localhost\Service\AllowUnencrypted $true
-```
+#### Usage
 
-## Run Ansible Playbook
+1. Two USB drives are required, USB1 to hold the OS installation and USB2 to hold extra software.
 
-### Localhost Config
-I had to do this on Mac to get the connection to Windows working
+1. Download [Windows 11 ISO](https://www.microsoft.com/en-us/software-download/windows11) and use [Rufus](https://rufus.ie/en/) to create the OS installer on USB1.
 
-```echo 'export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES' >> ~/.zshrc```
+1. Download [ASUS X670E-F LAN Driver](https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x670e-f-gaming-wifi-model/helpdesk_download/) and copy to USB2.
 
-Otherwise the system threw error ```[ERROR]: A worker was found in a dead state```
+1. Download [Nvidia GeForce driver](https://www.nvidia.com/en-us/drivers/details/288950/) and copy to USB2.
 
-### Update hosts
-Get the Windows workstation's private ip and update hosts file with it
+1. Download [Brave browser installer](https://brave.com/download/) and copy to USB2.
 
-### Execute Playbook
-Now you're ready to execute your playbook! Replace WINUSER in the string below with the account you set up and execute.
+1. Download [ASUS X670E-F BIOS](https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x670e-f-gaming-wifi-model/helpdesk_bios/) and extract archive to USB2, reboot into BIOS, and flash.
 
-```ansible-playbook w11.yml -vv -e "ansible_user=WINUSER"```
+1. Install Windows 11 Home.
+    1. Boot from USB1, install Windows 11 and activate it with key.
+    1. Click "I don't have internet" when prompted.
+    1. Create use and password with security questions.
+    1. Deny all privacy settings.
 
-## Manual Settings
-Ansible and PowerShell are indeed powerful tools for automation, but there are some limitations. Perhaps with more time these can be identified:
+1. Install Geforce Driver and Brave browser from USB2.
 
-### Display
-- Enable HDR
-- Set Display Refresh Rate to 360
-- Enable V-sync
+1. Install LAN driver from USB2.
 
-### Configure Ubuntu WSL2
-- Create initial user
-- Symlink repos `ln -s /mnt/c/Users/WINUSER/Documents/repos ~/repos`
-- Symlink .ssh
-    - `rm -rf ~/.ssh`
-    - `ln -s /mnt/c/Users/WINUSER/Documents/.ssh ~/.ssh`
-- Install Git `sudo apt update && sudo apt install git`
-- Configure Git
-    - `git config --global user.name "Jeremy Banks"`
-    - `git config --global user.email "jeremybankstech@gmail.com"`
-    - `git config --global init.defaultBranch main`
-- Add GitHub API key to for git to Ubuntu WSL
-- Clone repos
+    1. Execute the following in Administrator Powershell:
+    ```
+    Set-NetConnectionProfile -NetworkCategory Private
+    Enable-PSRemoting -Force
+    Set-Item WSMan:\localhost\Service\Auth\Basic $true
+    Set-Item WSMan:\localhost\Service\AllowUnencrypted $true
+    ```
+
+1. Execute the Ansible Playbook.
+    1. Run this from terminal on Mac to get the connection to Windows working: `echo 'export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES' >> ~/.zshrc`, otherwise the system throws error `[ERROR]: A worker was found in a dead state`
+    1. Get the Windows workstation's private ip and update hosts file with it
+    1. Now execute the playbook, replacing WINUSER with the Windows account created earlier: `ansible-playbook w11.yml -vv -e "ansible_user=WINUSER"`.
+    1. Ansible outputs include a new SSH pub key for uploading to GitHub.
+    1. This playbook has been tested enough that it should only need to be run once and should not throw any errors. It is possible that Windows Update will run after LAN is working if the Ansible playbook is not executed immediately after which may cause issues.
+
+1. Configure Nvidia GeForce NVApp.
+    - Enable HDR
+    - Set Display Refresh Rate and Max FPS to 360
+    - Force V-sync
+    - Enable GSync
+
+1. Configure Ubuntu WSL2.
+    1. Create initial user.
+    1. Create symlinks, replacing WINUSER with Windows user created earlier:
+    ```
+    rm -rf ~/.ssh
+    ln -s /mnt/c/Users/WINUSER/Documents/.ssh ~/.ssh
+    ln -s /mnt/c/Users/WINUSER/Documents/repos ~/repos
+    ```
+    1. Install and configure Git:
+    ```
+    sudo apt update && sudo apt install git
+    git config --global user.name "Jeremy Banks"
+    git config --global user.email "jeremybankstech@gmail.com"
+    git config --global init.defaultBranch main
+    ```
+    1. Clone desired git repositories into `~/repos`.
