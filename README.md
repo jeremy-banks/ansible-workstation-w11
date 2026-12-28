@@ -25,11 +25,13 @@ This repo exists to assist me in automating the installation, configuration, and
 
 1. Download [Nvidia GeForce driver](https://www.nvidia.com/en-us/drivers/details/288950/) and copy to USB2.
 
-1. Download [MSI MAG 271QPX QD-OLED](https://www.msi.com/Monitor/MAG-271QPX-QD-OLED/support) driver and firmware update tool and copy to USB2, use the Firmware Update Tool immediately.
+1. Download [MSI MAG 271QPX QD-OLED](https://www.msi.com/Monitor/MAG-271QPX-QD-OLED/support) driver and firmware update tool and copy to USB2
+   1. Use the Firmware Update Tool immediately to install any available firmware updates.
 
 1. Download [Brave browser installer](https://brave.com/download/) and copy to USB2.
 
-1. Download [ASUS X670E-F BIOS](https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x670e-f-gaming-wifi-model/helpdesk_bios/) and extract archive to USB2, reboot into BIOS, and flash.
+1. Download [ASUS X670E-F BIOS](https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x670e-f-gaming-wifi-model/helpdesk_bios/) and extract archive to USB2
+   1. Reboot into BIOS and flash.
 
 1. Install Windows 11 Home.
     1. Boot from USB1, install Windows 11 and activate it with key.
