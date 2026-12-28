@@ -25,10 +25,12 @@ This repo exists to assist me in automating the installation, configuration, and
 
 1. Download [Nvidia GeForce driver](https://www.nvidia.com/en-us/drivers/details/288950/) and copy to USB2.
 
+1. Download [Brave browser installer](https://brave.com/download/) and copy to USB2.
+
+1. Download and copy [configure_lan.ps1](./configure_lan.ps1) from this repo to USB2.
+
 1. Download [MSI MAG 271QPX QD-OLED](https://www.msi.com/Monitor/MAG-271QPX-QD-OLED/support) driver and firmware update tool and copy to USB2
    1. Use the Firmware Update Tool immediately to install any available firmware updates.
-
-1. Download [Brave browser installer](https://brave.com/download/) and copy to USB2.
 
 1. Download [ASUS X670E-F BIOS](https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x670e-f-gaming-wifi-model/helpdesk_bios/) and extract archive to USB2
    1. Reboot into BIOS and flash.
@@ -43,13 +45,7 @@ This repo exists to assist me in automating the installation, configuration, and
 
 1. Install ASUS X670E-F LAN driver from USB2.
 
-    1. Execute the following in Administrator Powershell:
-    ```
-    Set-NetConnectionProfile -NetworkCategory Private
-    Enable-PSRemoting -Force
-    Set-Item WSMan:\localhost\Service\Auth\Basic $true
-    Set-Item WSMan:\localhost\Service\AllowUnencrypted $true
-    ```
+1. Execute configure_lan.ps1 from USB2.
 
 1. Execute the Ansible Playbook.
     1. This playbook has been tested enough that it should only need to be run once and should not throw any errors, however it is possible for Windows Update to start after LAN is working if the Ansible playbook is not executed immediately which may cause unavoidable issues.
