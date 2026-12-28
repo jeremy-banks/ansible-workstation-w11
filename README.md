@@ -43,7 +43,7 @@ This repo exists to assist me in automating the installation, configuration, and
 
 1. Install ASUS X670E-F LAN driver from USB2.
 
-1. Execute configure_lan.ps1 from USB2.
+1. Open Powershell with Administrator rights and execute the commands found in configure_lan.ps1 from USB2.
 
 1. Execute the Ansible Playbook.
     1. This playbook has been tested enough that it should only need to be run once and should not throw any errors, however it is possible for Windows Update to start after LAN is working if the Ansible playbook is not executed immediately which may cause unavoidable issues.
