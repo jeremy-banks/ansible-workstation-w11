@@ -17,17 +17,6 @@
   until: not windows_updates.changed
   delay: '{{ global_delay }}'
 
-- name: nvidia display driver
-  win_chocolatey:
-    name: nvidia-display-driver
-    state: latest
-    params:
-      '/NoAudio /NoUSBC /NVApp'
-  register: nvidia_display_driver
-  until: nvidia_display_driver.rc == 0
-  delay: '{{ global_delay }}'
-  notify: reboot windows
-
 - name: install wsl2
   win_chocolatey:
     name: wsl2
@@ -39,7 +28,7 @@
   register: wsl_distros
   changed_when: false
 
-- name: install ubuntu if missing
+- name: install ubuntu
   win_command: wsl --install -d {{ wsl_ubuntu_distro }}
   when: wsl_ubuntu_distro not in (wsl_distros.stdout | regex_replace('\\x00', ''))
   notify: reboot windows

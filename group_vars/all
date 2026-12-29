@@ -32,6 +32,7 @@ bloatware_to_remove_appx:
   - "MicrosoftWindows.CrossDevice"
   - "MSTeams"
   - "QuickAssist"
+  - "WebExperience"
 
 bloatware_to_remove_dism:
   - Microsoft-RemoteDesktopConnection

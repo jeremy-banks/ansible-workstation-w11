@@ -5,7 +5,7 @@ This repo exists to assist me in automating the installation, configuration, and
 
 - This repo is organized per [documented best practices](https://ansible-doc.readthedocs.io/en/latest/rst/playbooks_best_practices.html) for Ansible, including use of handler, jinja template, and directory/file structure
 
-- Fully updates Windows including supporting multiple reboots
+- Fully updates Windows including multiple rounds with reboots
 
 - Disables useless Windows bloatware features like Spotlight, Copilot, Edge browser, OneDrive, Widgets, Consumer Features, and much more
 

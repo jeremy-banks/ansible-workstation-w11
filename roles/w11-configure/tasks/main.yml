@@ -3,19 +3,22 @@
   block:
 
   - name: block unwanted domains
-    win_lineinfile:
-      path: C:\Windows\System32\drivers\etc\hosts
-      line: "127.0.0.1 {{ item }}"
+    ansible.windows.win_hosts:
+      ip_address: 0.0.0.0
+      canonical_name: "{{ blocked_domains[0] }}"
+      aliases: >-
+        {{
+          blocked_domains[1:]
+          +
+          (
+            blocked_domains
+            | select('match', '^[^.]+\.[^.]+$')
+            | map('regex_replace', '^', 'www.')
+            | list
+          )
+        }}
+      action: add
       state: present
-    loop: >-
-      {%- set domains = [] -%}
-      {%- for d in blocked_domains -%}
-        {%- set _ = domains.append(d) -%}
-        {%- if d is match('^[^.]+\\.[^.]+$') -%}
-          {%- set _ = domains.append('www.' ~ d) -%}
-        {%- endif -%}
-      {%- endfor -%}
-      {{ domains }}
     register: hosts_update
 
   - name: flush dns
@@ -268,14 +271,6 @@
       type: string
     notify: reboot windows
 
-  - name: disable widgets
-    win_regedit:
-      path: HKLM:\Software\Policies\Microsoft\Dsh
-      name: AllowNewsAndInterests
-      data: 0
-      type: dword
-    notify: reboot windows
-
   - name: disable Game DVR (policy-level)
     win_regedit:
       path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR
@@ -439,9 +434,10 @@
         - type: logon
       username: "SYSTEM"
       run_level: highest
+      priority: 0
       logon_type: service_account
-      state: present
       enabled: yes
+
 
 - name: prepare sdlc env
   block:
